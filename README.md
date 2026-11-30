@@ -80,6 +80,17 @@ pnpm --filter @colpali-pdf-search/web dev
 
 Open `http://localhost:3000` for the web app and `http://localhost:8000/docs` for the interactive API docs.
 
+### 3. Developer & Verification Commands
+
+- `pnpm run setup` — Bootstrap local environment
+- `pnpm check:agent-docs` — Validate documentation & script references
+- `pnpm contract:export` — Regenerate OpenAPI contract schema
+- `pnpm contract:check` — Verify OpenAPI contract matches frontend types
+- `pnpm verify` — Run all documentation, API, and web checks
+- `pnpm verify:api` — Run backend lint, pytest, and structure checks
+- `pnpm verify:web` — Run frontend lint, unit tests, typecheck, and build
+- `pnpm verify:full` — Run full preflight, API, web, and E2E verification
+
 ---
 
 ## Tech Stack

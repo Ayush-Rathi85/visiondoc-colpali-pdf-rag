@@ -14,7 +14,7 @@
             "type": "string"
           },
           "model": {
-            "default": "vidore/colpali-v1.2",
+            "default": "vidore/colqwen2-v1.0",
             "title": "Model",
             "type": "string"
           },
@@ -96,6 +96,42 @@
           "index_bytes_human"
         ],
         "title": "CorpusStats",
+        "type": "object"
+      },
+      "CredentialsUpdate": {
+        "properties": {
+          "b2_application_key": {
+            "default": "",
+            "title": "B2 Application Key",
+            "type": "string"
+          },
+          "b2_application_key_id": {
+            "default": "",
+            "title": "B2 Application Key Id",
+            "type": "string"
+          },
+          "b2_bucket_name": {
+            "default": "",
+            "title": "B2 Bucket Name",
+            "type": "string"
+          },
+          "b2_region": {
+            "default": "",
+            "title": "B2 Region",
+            "type": "string"
+          },
+          "hf_token": {
+            "default": "",
+            "title": "Hf Token",
+            "type": "string"
+          },
+          "local_storage": {
+            "default": true,
+            "title": "Local Storage",
+            "type": "boolean"
+          }
+        },
+        "title": "CredentialsUpdate",
         "type": "object"
       },
       "DailyUploadCount": {
@@ -739,6 +775,64 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/config/credentials": {
+      "get": {
+        "description": "Return non-secret status of configured API and storage credentials.",
+        "operationId": "get_credentials_status_config_credentials_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Credentials Status",
+        "tags": [
+          "config"
+        ]
+      },
+      "post": {
+        "description": "Update API/storage credentials from the Settings GUI and persist to .env.",
+        "operationId": "update_credentials_config_credentials_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CredentialsUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Credentials",
+        "tags": [
+          "config"
+        ]
+      }
+    },
     "/documents": {
       "get": {
         "operationId": "list_documents_endpoint_documents_get",
@@ -1504,6 +1598,73 @@
         "summary": "Health",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/local-files": {
+      "get": {
+        "description": "Serve files from local disk when LOCAL_STORAGE=true.",
+        "operationId": "serve_local_file_endpoint_local_files_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "download",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "title": "Download",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "filename",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Filename"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Serve Local File Endpoint",
+        "tags": [
+          "files"
         ]
       }
     },
